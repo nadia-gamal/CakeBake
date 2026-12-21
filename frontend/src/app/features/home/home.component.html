@@ -1,0 +1,15 @@
+<div class="hero-area hero-bg"><div class="container"><div class="row"><div class="col-lg-9 offset-lg-2 text-center"><div class="hero-text"><div class="hero-text-tablecell"><p class="subtitle">Freshly Baked Every Day</p><h1>Sweet Moments Start Here</h1><div class="hero-btns"><a routerLink="/shop" class="boxed-btn">Shop Now</a><a routerLink="/contact" class="bordered-btn">Contact Us</a></div></div></div></div></div></div></div>
+<div class="list-section pt-80 pb-80"><div class="container"><div class="row"><div class="col-md-4 mb-4"><div class="list-box d-flex align-items-center"><div class="list-icon"><i class="fas fa-birthday-cake"></i></div><div class="content"><h3>Freshly Baked</h3><p>Made every morning with premium ingredients</p></div></div></div><div class="col-md-4 mb-4"><div class="list-box d-flex align-items-center"><div class="list-icon"><i class="fas fa-cookie-bite"></i></div><div class="content"><h3>Custom Orders</h3><p>Personalized cakes for every occasion</p></div></div></div><div class="col-md-4 mb-4"><div class="list-box d-flex align-items-center"><div class="list-icon"><i class="fas fa-motorcycle"></i></div><div class="content"><h3>Fast Delivery</h3><p>Fresh desserts delivered to your door.</p></div></div></div></div></div></div>
+<div class="product-section mt-150 mb-150"><div class="container"><div class="row"><div class="col-lg-8 offset-lg-2 text-center"><div class="section-title"><h3><span class="orange-text">Our</span> Best Sellers</h3><p>Discover our most loved desserts, freshly baked and crafted with love.</p></div></div></div>@if (data()?.featuredProducts?.length) {
+<div class="row">@for (p of data()?.featuredProducts ?? []; track p.id) {
+  <div class="col-md-4 text-center mb-4"><div class="single-product-item"><div class="product-image"><a [routerLink]="['/products',p.id]"><img [src]="p.imageUrl || 'assets/original-assets/img/about.jpg'" [alt]="p.name"></a></div><h3>{{p.name}}</h3><p class="stock-status" [class.in-stock]="p.isAvailable" [class.out-stock]="!p.isAvailable"><i class="fas" [class.fa-check-circle]="p.isAvailable" [class.fa-times-circle]="!p.isAvailable"></i> {{p.isAvailable?'In Stock':'Out of Stock'}}</p><p class="product-price"><span>Per Piece</span> {{p.price | number:'1.2-2'}} EGP</p>@if (p.isAvailable && p.cartQuantity>0) {
+  <div class="qty-control"><button (click)="change(p,-1)">−</button><span>{{p.cartQuantity}}</span><button (click)="change(p,1)" [disabled]="p.cartQuantity>=p.stockQuantity">+</button></div>
+  }@if (p.isAvailable && !p.cartQuantity) {
+  <button class="cart-btn border-0" (click)="change(p,1)"><i class="fas fa-shopping-cart"></i> Add To Cart</button>
+  }@if (!p.isAvailable) {
+  <button class="cart-btn disabled-stock" disabled><i class="fas fa-times-circle"></i> Out of Stock</button>
+}</div></div>
+}</div>
+} @else {
+  <div class="col-12 text-center py-5"><p>Freshly baked treats are coming soon.</p></div>
+  }</div></div>  <div id="cart-toast" class="cart-toast" [class.show]="!!toastMessage()"><i class="fas fa-check-circle"></i><span>{{toastMessage()}}</span></div>

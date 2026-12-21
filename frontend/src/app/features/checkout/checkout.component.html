@@ -1,0 +1,45 @@
+<div class="breadcrumb-section breadcrumb-bg">
+  <div class="container text-center">
+    <div class="breadcrumb-text">
+      <p>Almost There</p>
+      <h1>Checkout</h1>
+    </div>
+  </div>
+</div>
+
+<div class="container mt-150 mb-150">
+  <div class="row">
+    <div class="col-lg-7">
+      <div class="admin-card">
+        <h3>Delivery Details</h3>
+        @if (error()) {
+          <div class="page-message error">{{ error() }}</div>
+        }
+        <form (ngSubmit)="submit()">
+          <label>Delivery Address</label>
+          <textarea class="form-control mb-3" rows="3" name="address"
+                    [(ngModel)]="form.deliveryAddress" maxlength="250" required></textarea>
+          <label>Phone Number</label>
+          <input class="form-control mb-3" type="tel" name="phone"
+                 [(ngModel)]="form.phoneNumber" placeholder="01012345678" autocomplete="tel" maxlength="40" required>
+          <label>Notes (Optional)</label>
+          <textarea class="form-control mb-3" rows="3" name="notes" [(ngModel)]="form.notes" maxlength="500"></textarea>
+          <button class="primary-btn">Place Order</button>
+        </form>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="admin-card">
+        <h3>Order Summary</h3>
+        @for (item of data()?.items ?? []; track item.productId) {
+          <p>
+            {{ item.productName }} x {{ item.quantity }}
+            <span class="float-end">{{ item.totalPrice | number:'1.2-2' }} EGP</span>
+          </p>
+        }
+        <hr>
+        <h4>Total <span class="float-end">{{ data()?.grandTotal | number:'1.2-2' }} EGP</span></h4>
+      </div>
+    </div>
+  </div>
+</div>

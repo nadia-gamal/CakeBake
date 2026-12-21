@@ -1,0 +1,148 @@
+<div class="admin-shell">
+  <div class="container">
+    <h2>Orders Management</h2>
+
+    <div class="admin-card table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (o of items(); track o.orderId) {
+            <tr>
+              <td>#{{ o.orderId }}</td>
+              <td>{{ o.customerName }}</td>
+              <td>{{ o.orderDate | date:'medium' }}</td>
+              <td>{{ o.totalPrice | number:'1.2-2' }} EGP</td>
+              <td>
+                <span class="badge" [ngClass]="statusBadgeClass(o.status)">
+                  {{ statusLabel(o.status) }}
+                </span>
+              </td>
+              <td>
+                <button
+                  class="btn btn-sm btn-outline-dark"
+                  (click)="details(o.orderId)"
+                >
+                  Details
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (selected(); as selected) {
+      <div class="admin-card">
+        <button
+          class="btn-close float-end"
+          (click)="closeSelected()"
+        ></button>
+
+        <h3>Order #{{ selected.id }}</h3>
+        <p>
+          Status:
+          <span class="badge" [ngClass]="statusBadgeClass(selected.status)">
+            {{ statusLabel(selected.status) }}
+          </span>
+        </p>
+        <p>
+          {{ selected.customerName }}
+          @if (selected.customerEmail) {
+            · {{ selected.customerEmail }}
+          }
+        </p>
+        <p>{{ selected.deliveryAddress }} · {{ selected.phoneNumber }}</p>
+
+        @for (i of selected.items; track i.productId) {
+          <p>
+            @if (i.imageUrl) {
+              <img [src]="i.imageUrl" [alt]="i.productName" width="50">
+            }
+            {{ i.productName }} × {{ i.quantity }} —
+            {{ i.unitPrice | number:'1.2-2' }} EGP
+          </p>
+        }
+
+        <h4>Total: {{ selected.totalPrice | number:'1.2-2' }} EGP</h4>
+
+        @if (successMessage()) {
+          <div class="alert alert-success py-2" role="alert">
+            {{ successMessage() }}
+          </div>
+        }
+
+        @if (statusError()) {
+          <div class="alert alert-danger py-2" role="alert">
+            {{ statusError() }}
+          </div>
+        }
+
+        <h5>Change status</h5>
+
+        @if (selected.allowedNextStatuses.length === 0) {
+          <p class="text-muted mb-0">This order is final, no further changes.</p>
+        } @else {
+          <div class="d-flex flex-wrap gap-2">
+            @for (status of selected.allowedNextStatuses; track $index) {
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                [disabled]="statusLoading() !== null"
+                (click)="requestStatus(status)"
+              >
+                @if (statusLoading() === status) {
+                  <span
+                    class="spinner-border spinner-border-sm me-1"
+                    aria-hidden="true"
+                  ></span>
+                  Updating...
+                } @else {
+                  {{ statusLabel(status) }}
+                }
+              </button>
+            }
+          </div>
+        }
+
+        @if (cancelConfirmation()) {
+          <div class="alert alert-warning mt-3 mb-0" role="alert">
+            <p class="mb-2">Cancel this order? Stock will be returned.</p>
+            <button
+              type="button"
+              class="btn btn-danger btn-sm me-2"
+              [disabled]="statusLoading() !== null"
+              (click)="requestStatus('Cancelled')"
+            >
+              @if (statusLoading() === 'Cancelled') {
+                <span
+                  class="spinner-border spinner-border-sm me-1"
+                  aria-hidden="true"
+                ></span>
+                Updating...
+              } @else {
+                Yes, cancel order
+              }
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              [disabled]="statusLoading !== null"
+              (click)="keepOrder()"
+            >
+              Keep order
+            </button>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

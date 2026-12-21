@@ -1,0 +1,92 @@
+<div class="breadcrumb-section breadcrumb-bg">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2 text-center">
+        <div class="breadcrumb-text">
+          <p><a routerLink="/">Home</a> <span>/</span> <a routerLink="/shop">Shop</a> <span>/</span> <span class="current">{{ data()?.product?.name }}</span></p>
+          <h1>{{ data()?.product?.name }}</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+@if (data()?.product; as p) {
+  <div class="single-product mt-150 mb-150">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-5">
+          <div class="single-product-img">
+            <img [src]="p.imageUrl || 'assets/original-assets/img/about.jpg'" [alt]="p.name">
+          </div>
+        </div>
+        <div class="col-md-7">
+          <h3>{{ p.name }}</h3>
+<p class="single-product-pricing">{{ p.price | number:'1.2-2' }} EGP</p>
+<p class="stock-status" [class.in-stock]="p.isAvailable" [class.out-stock]="!p.isAvailable">
+  <i class="fas" [class.fa-check-circle]="p.isAvailable" [class.fa-times-circle]="!p.isAvailable"></i>
+  {{ p.isAvailable ? 'In Stock' : 'Out of Stock' }}
+</p>
+<h5>Description</h5>
+<p>{{ p.description }}</p>
+@if (p.isAvailable) {
+  <div class="single-product-form">
+    <div class="qty-pill mb-3">
+      <button type="button" aria-label="Decrease" (click)="change(-1)"><i class="fas fa-minus"></i></button>
+      <span>{{ quantity() }}</span>
+      <button type="button" aria-label="Increase" (click)="change(1)"><i class="fas fa-plus"></i></button>
+    </div>
+    <button class="cart-btn border-0" (click)="add()"><i class="fas fa-shopping-cart"></i> Add To Cart</button>
+  </div>
+} @else {
+  <button class="cart-btn disabled-stock" disabled>Out of Stock</button>
+}
+<p class="product-category mt-3"><strong>Category:</strong> <span class="category-badge">{{ p.category?.name }}</span></p>
+@if (p.isAvailable) {
+  <p class="stock-left">Only <strong>{{ p.stockQuantity }}</strong> item(s) left</p>
+}
+<h4>Share with your friends</h4>
+<div class="product-share">
+  <a [href]="'https://www.facebook.com/sharer/sharer.php?u=' + shareUrl" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+  <a [href]="'https://twitter.com/intent/tweet?url=' + shareUrl" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+  <a [href]="'https://wa.me/?text=' + shareUrl" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  <button type="button" aria-label="Copy link" (click)="copyLink()"><i class="fas fa-link"></i></button>
+</div>
+        </div>
+      </div>
+
+     @if (data()?.relatedProducts?.length) {
+  <div class="row mt-5">
+    <div class="col-lg-8 offset-lg-2 text-center">
+      <div class="section-title">
+        <h3><span class="orange-text">You May</span> Also Like</h3>
+        <p>Explore more handcrafted desserts made with premium ingredients and lots of love.</p>
+      </div>
+    </div>
+  </div>
+  <div class="row related-products">
+    @for (r of data()?.relatedProducts ?? []; track r.id) {
+      <div class="col-md-4 mb-4 text-center">
+        <div class="single-product-item">
+          <div class="product-image">
+            <a [routerLink]="['/products', r.id]">
+              <img [src]="r.imageUrl || 'assets/original-assets/img/about.jpg'" [alt]="r.name">
+            </a>
+          </div>
+          <h3>{{ r.name }}</h3>
+          <p class="product-price">{{ r.price | number:'1.2-2' }} EGP</p>
+          <p class="availability" [class.out]="!r.isAvailable">{{ r.isAvailable ? 'Available' : 'Out Of Stock' }}</p>
+          <a class="cart-btn" [routerLink]="['/products', r.id]">View Details</a>
+        </div>
+      </div>
+    }
+  </div>
+}
+    </div>
+  </div>
+}
+
+<div id="cart-toast" class="cart-toast" [class.show]="!!toastMessage()">
+  <i class="fas fa-check-circle"></i>
+  <span>{{ toastMessage() }}</span>
+</div>

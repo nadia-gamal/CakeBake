@@ -1,0 +1,60 @@
+<div class="sb-nav-fixed" [class.sb-sidenav-toggled]="sidebarCollapsed()">
+  <nav class="sb-topnav custom-navbar">
+    <div class="navbar-left">
+      <button class="btn" type="button" (click)="toggleSidebar()"><i class="fas fa-bars"></i></button>
+      <h2>Welcome {{ user?.fullName || 'Admin' }}!</h2>
+    </div>
+    <div class="navbar-right">
+      <a routerLink="/admin/settings" class="icon-btn" title="Profile Settings"><i class="fas fa-gear"></i></a>
+      <div class="dropdown notification-dropdown">
+        <button class="icon-btn" type="button" (click)="notificationsOpen.set(!notificationsOpen())">
+          <i class="far fa-bell"></i>
+          @if (hasPendingNotifications()) { <span class="notification-dot"></span> }
+        </button>
+        <div class="dropdown-menu dropdown-menu-right notification-menu shadow" [class.show]="notificationsOpen()">
+          <h6 class="dropdown-header">Notifications</h6>
+          @for (n of notifications().slice(0,5); track n.orderId) {
+            <a [routerLink]="['/admin/orders']" [queryParams]="{orderId:n.orderId}" class="dropdown-item notification-item">
+              <strong>Order #{{ n.orderId }}</strong>
+              <small class="d-block">{{ n.customerName }} · {{ n.status }}</small>
+            </a>
+          }
+          @if (!notifications().length) { <span class="dropdown-item text-muted">No notifications</span> }
+        </div>
+      </div>
+      <button class="icon-btn" type="button" (click)="logout()" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+    </div>
+  </nav>
+  <div id="layoutSidenav">
+    <div id="layoutSidenav_nav">
+      <nav class="sb-sidenav accordion sb-sidenav-dark">
+        <div class="sb-sidenav-menu">
+          <div class="nav">
+            <div class="sb-sidenav-menu-heading">CakeBake Management</div>
+            <a class="nav-link" routerLink="/admin" [routerLinkActiveOptions]="{exact:true}" routerLinkActive="active"><span class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></span>Dashboard</a>
+            <a class="nav-link" routerLink="/admin/products" routerLinkActive="active"><span class="sb-nav-link-icon"><i class="fas fa-birthday-cake"></i></span>Products</a>
+            <a class="nav-link" routerLink="/admin/categories" routerLinkActive="active"><span class="sb-nav-link-icon"><i class="fas fa-layer-group"></i></span>Categories</a>
+            <a class="nav-link" routerLink="/admin/orders" routerLinkActive="active"><span class="sb-nav-link-icon"><i class="fas fa-receipt"></i></span>Orders</a>
+            <a class="nav-link" routerLink="/admin/customers" routerLinkActive="active"><span class="sb-nav-link-icon"><i class="fas fa-users"></i></span>Customers</a>
+            <a class="nav-link" routerLink="/admin/contact-messages" routerLinkActive="active"><span class="sb-nav-link-icon"><i class="fas fa-envelope"></i></span>Messages</a>
+            <a class="nav-link" routerLink="/admin/settings" routerLinkActive="active"><span class="sb-nav-link-icon"><i class="fas fa-user-cog"></i></span>My Profile</a>
+            <div class="sb-sidenav-menu-heading">Storefront</div>
+            <a class="nav-link" routerLink="/"><span class="sb-nav-link-icon"><i class="fas fa-store"></i></span>View Website</a>
+          </div>
+        </div>
+        <div class="sb-sidenav-footer"><div class="small">Signed in as:</div>{{ user?.fullName || 'Administrator' }}</div>
+      </nav>
+    </div>
+    <div id="layoutSidenav_content">
+      <main class="container-fluid px-4 py-4"><router-outlet></router-outlet></main>
+      <footer class="py-4 mt-auto">
+        <div class="container-fluid px-4">
+          <div class="d-flex align-items-center justify-content-between small">
+            <div class="text-muted">© CakeBake. Freshly baked with love.</div>
+            <div><a routerLink="/">View Store</a></div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>

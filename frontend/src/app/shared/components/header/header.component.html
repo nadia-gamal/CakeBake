@@ -1,0 +1,94 @@
+<div class="sticky-wrapper" [class.is-sticky]="isSticky()">
+    <div class="top-header-area" id="sticker">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-12 col-sm-12 text-center">
+                    <div class="main-menu-wrap">
+                        <div class="site-logo">
+                            <a routerLink="/">
+                                <img src="assets/original-assets/img/CAKEBAKE-logo.png" alt="CakeBake">
+                            </a>
+                        </div>
+                        <nav class="main-menu" [class.menu-open]="menuOpen()">
+                            <ul>
+                                <li>
+                                    <a routerLink="/" routerLinkActive="current-list-item" [routerLinkActiveOptions]="{exact:true}">Home</a></li><li><a routerLink="/about" routerLinkActive="current-list-item">About</a>
+                                    </li>@if (user) {<li><a routerLink="/profile">Hi, {{user.fullName.split(' ')[0]}}</a>
+                                        <ul class="sub-menu user-sub-menu"><li class="user-info">
+                                            <span>Hello, {{user.fullName}} 👋</span><small>{{user.email}}</small></li>
+                                            <li>
+                                                <a routerLink="/profile"><i class="fas fa-user"></i> My Profile</a>
+                                            </li>
+                                            <li>
+                                                <a routerLink="/orders">My Orders</a>
+                                            </li>
+                                            @if (auth.hasRole('Admin')) {
+                                                <li>
+                                                    <a routerLink="/admin">Admin Dashboard</a>
+                                                </li>
+                                            }
+                                            <li>
+                                                <button class="submenu-logout" (click)="logout()">
+                                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                                </button>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                }
+                                @else {
+                                    <li>
+                                        <a routerLink="/login">Login</a>
+                                    </li>
+                                    <li>
+                                        <a routerLink="/register">Register</a>
+                                    </li>
+                                }
+                                <li>
+                                    <div class="header-icons">
+                                        <a routerLink="/cart" class="shopping-cart">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            @if (cartCount()) {
+                                                <span class="cart-badge">{{cartCount()}}</span>
+                                            }
+                                        </a>
+                                        <a class="mobile-hide search-bar-icon" href="#" (click)="$event.preventDefault()">
+                                            <i class="fas fa-search"></i>
+                                        </a>
+                                    </div>
+                                </li>
+                            </ul>
+                        </nav>
+                        <a class="mobile-show search-bar-icon" href="#" (click)="$event.preventDefault()">
+                            <i class="fas fa-search"></i>
+                        </a>
+                        <button type="button" class="menu-toggle" aria-label="Toggle navigation" (click)="toggleMenu()"><span></span><span></span><span></span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="search-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <span class="close-btn">
+                    <i class="fas fa-window-close"></i>
+                </span>
+                <div class="search-bar">
+                    <div class="search-bar-tablecell">
+                        <h3>Search For:</h3>
+                        <form (ngSubmit)="search()">
+                            <input type="text" name="search" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" placeholder="Find your sweet treat...">
+                            <button type="submit">
+                                Search
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

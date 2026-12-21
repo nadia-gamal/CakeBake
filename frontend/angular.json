@@ -1,0 +1,132 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "cakebake": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "outputPath": "dist/cakebake",
+            "index": "src/index.html",
+            "browser": "src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.scss",
+              "src/assets/original-assets/bootstrap/css/bootstrap.min.css",
+              "src/assets/original-assets/css/all.min.css",
+              "src/assets/original-assets/css/owl.carousel.css",
+              "src/assets/original-assets/css/magnific-popup.css",
+              "src/assets/original-assets/css/animate.css",
+              "src/assets/original-assets/css/main.css",
+              "src/assets/original-assets/css/responsive.css",
+              "src/assets/admin/css/custom.css",
+              "src/assets/admin/css/overrides.css",
+              "src/assets/auth-style.css"
+            ],
+            "scripts": [
+              "src/assets/original-assets/js/jquery-1.11.3.min.js",
+              "src/assets/original-assets/js/bootstrap.bundle.min.js",
+              "src/assets/original-assets/js/jquery.countdown.js",
+              "src/assets/original-assets/js/jquery.isotope-3.0.6.min.js",
+              "src/assets/original-assets/js/waypoints.js",
+              "src/assets/original-assets/js/owl.carousel.min.js",
+              "src/assets/original-assets/js/jquery.magnific-popup.min.js",
+              "src/assets/original-assets/js/main.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "3mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "30kb",
+                  "maximumError": "50kb"
+                }
+              ],
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.development.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "cakebake:build:production"
+            },
+            "development": {
+              "buildTarget": "cakebake:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "runner": "vitest",
+            "runnerConfig": true,
+            "tsConfig": "tsconfig.spec.json"
+          }
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "type": "component"
+    },
+    "@schematics/angular:directive": {
+      "type": "directive"
+    },
+    "@schematics/angular:service": {
+      "type": "service"
+    },
+    "@schematics/angular:guard": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:interceptor": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:module": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:pipe": {
+      "typeSeparator": "."
+    },
+    "@schematics/angular:resolver": {
+      "typeSeparator": "."
+    }
+  },
+  "cli": {
+    "analytics": "cc2767b4-ce76-4573-bb91-8c7df931b6cb"
+  }
+}

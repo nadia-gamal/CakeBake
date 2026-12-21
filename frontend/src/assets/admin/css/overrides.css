@@ -1,0 +1,22 @@
+/* Angular administration shell layout overrides */
+.sb-nav-fixed{min-height:100vh;background:#f9f6f6}
+.sb-topnav{position:fixed;top:0;right:0;left:0;height:85px;margin-left:225px;width:calc(100% - 225px);z-index:1040}
+.sb-topnav .navbar-left h2{font-size:26px}
+.sb-topnav .navbar-right{display:flex;align-items:center;gap:15px}
+#layoutSidenav{display:flex;min-height:100vh}
+#layoutSidenav_nav{position:fixed;top:0;left:0;width:225px;height:100vh;z-index:1030;transition:transform .25s ease}
+#layoutSidenav_nav .sb-sidenav{height:100%;display:flex;flex-direction:column}
+#layoutSidenav_nav .sb-sidenav-menu{flex:1;overflow-y:auto}
+#layoutSidenav_content{display:flex;flex-direction:column;flex-grow:1;min-width:0;margin-left:225px;margin-top:85px;min-height:calc(100vh - 85px);transition:margin .25s ease}
+#layoutSidenav_content main{flex:1;background:#f9f6f6}
+.sb-sidenav-toggled #layoutSidenav_nav{transform:translateX(-225px)}
+.sb-sidenav-toggled .sb-topnav{margin-left:0;width:100%}
+.sb-sidenav-toggled #layoutSidenav_content{margin-left:0}
+.sb-sidenav-menu-heading{padding:18px 20px 8px;color:#b8c0c8;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+.sb-sidenav .nav-link{color:#fff}
+.sb-sidenav .nav-link.active{background:#f9f6f6;color:#2a2e33!important}
+.sb-sidenav-footer{padding:16px 20px;background:#202428;color:#fff}
+.sb-sidenav-footer .small{color:#c6cbd0}
+@media(max-width:991px){.sb-topnav{margin-left:0;width:100%}#layoutSidenav_nav{transform:translateX(-225px)}#layoutSidenav_content{margin-left:0}.sb-sidenav-toggled #layoutSidenav_nav{transform:translateX(0)}.sb-sidenav-toggled #layoutSidenav_content{margin-left:0}}
+
+.sb-topnav .icon-btn{border:0;background:transparent;color:#2a2e33;font-size:18px;padding:10px;position:relative}.sb-topnav .icon-btn:hover{color:#cc3a63}.notification-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#ca4c44}.notification-menu{min-width:280px;max-width:340px}.notification-item{white-space:normal}.notification-item small{color:#777}

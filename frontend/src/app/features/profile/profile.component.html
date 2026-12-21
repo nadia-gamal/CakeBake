@@ -1,0 +1,83 @@
+<div class="breadcrumb-section breadcrumb-bg">
+  <div class="container text-center">
+    <div class="breadcrumb-text">
+      <p>Manage Your Account</p>
+      <h1>My Profile</h1>
+    </div>
+  </div>
+</div>
+
+<section class="profile-section">
+  <div class="container">
+    @if (profile(); as p) {
+      <form (ngSubmit)="save()">
+        <div class="profile-card">
+          <div class="profile-header">
+            <div class="profile-image-wrapper" (click)="imageInput.click()">
+              <img [src]="previewUrl()" class="profile-image" id="previewImage" alt="Profile image">
+            </div>
+            <input #imageInput id="Image" hidden type="file" accept="image/*" (change)="select($event)">
+            <h2>{{ p.fullName }}</h2>
+            <span class="profile-role">Customer</span>
+          </div>
+          <div class="profile-body">
+            <div class="profile-item">
+              <label>Full Name</label>
+              <input class="form-control" name="fullName" [(ngModel)]="p.fullName" [readonly]="!editing()" maxlength="100" required>
+            </div>
+            <div class="profile-item mt-3">
+              <label>Email</label>
+              <input class="form-control" [value]="p.email" maxlength="256" readonly>
+            </div>
+            <div class="profile-item mt-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="mb-0">Password</label>
+                <i class="fas fa-pen text-warning"
+                   (click)="passwordEditing.set(!passwordEditing());editing.set(true)"
+                   style="cursor:pointer"></i>
+              </div>
+              <input type="password" class="form-control" value="••••••••••••" readonly>
+            </div>
+            @if (passwordEditing()) {
+              <div>
+                <div class="profile-item mt-3">
+                  <label>Current Password</label>
+                  <app-password-field>
+                  <input type="password" class="form-control" name="currentPassword" maxlength="128"
+                    [ngModel]="currentPassword()" (ngModelChange)="currentPassword.set($event)" placeholder="Enter current password">
+                    </app-password-field>
+                </div>
+                <div class="profile-item mt-3">
+                  <label>New Password</label>
+                  <app-password-field>
+                    <input type="password" class="form-control" name="newPassword" maxlength="128"
+                           [ngModel]="newPassword()" (ngModelChange)="newPassword.set($event)" placeholder="Enter new password">
+                  </app-password-field>
+                </div>
+                <div class="profile-item mt-3">
+                  <label>Confirm New Password</label>
+                  <app-password-field>
+                    <input type="password" class="form-control" name="confirmPassword" maxlength="128"
+                           [ngModel]="confirmPassword()" (ngModelChange)="confirmPassword.set($event)" placeholder="Confirm new password">
+                  </app-password-field>
+                </div>
+              </div>
+            }
+          </div>
+          @if (message()) { <div class="page-message success">{{ message() }}</div> }
+          @if (error()) { <div class="page-message error">{{ error() }}</div> }
+          @if (editing()) {
+            <div class="profile-actions mt-4">
+              <button type="submit" class="profile-btn">Save Changes</button>
+              <button type="button" class="profile-btn" (click)="cancel()">Cancel</button>
+            </div>
+          } @else {
+            <div class="profile-actions mt-4">
+              <button type="button" class="profile-btn" (click)="startEdit()">Edit Profile</button>
+            </div>
+          }
+        </div>
+      </form>
+    }
+  </div>
+</section>

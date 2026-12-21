@@ -1,0 +1,23 @@
+<div class="dashboard-overview">
+  <h3 class="section-title">Overview</h3>
+  @if (data(); as stats) {
+    <div class="overview-grid">
+      <div class="overview-card success">
+        <div class="card-icon"><i class="fas fa-box"></i></div>
+        <div class="card-content"><h2>{{ stats.productsCount }}</h2><p>Total Products</p></div>
+      </div>
+      <div class="overview-card success">
+        <div class="card-icon"><i class="fas fa-receipt"></i></div>
+        <div class="card-content"><h2>{{ stats.ordersCount }}</h2><p>Orders</p></div>
+      </div>
+      <div class="overview-card success">
+        <div class="card-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="card-content"><h2>{{ stats.categoriesCount }}</h2><p>Categories</p></div>
+      </div>
+      <div class="overview-card danger">
+        <div class="card-icon"><i class="fas fa-box-open"></i></div>
+        <div class="card-content"><h2>{{ stats.outOfStockCount }}</h2><p>Out Of Stock</p></div>
+      </div>
+    </div>
+  }
+</div>

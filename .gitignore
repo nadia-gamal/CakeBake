@@ -1,0 +1,35 @@
+# .NET build output
+**/bin/
+**/obj/
+logs/
+.vs/
+*.user
+*.suo
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+**/coverage/
+
+# Local configuration and secrets
+**/appsettings.Development.json
+**/appsettings.Local.json
+**/.env
+**/.env.*
+!**/.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+
+TestResults/
+.agents/
+
+appsettings.Development.json
+appsettings.Local.json
+*.bak
+*.pfx
+*.mdf
+*.ldf

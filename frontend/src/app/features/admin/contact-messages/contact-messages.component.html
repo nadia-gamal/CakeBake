@@ -1,0 +1,72 @@
+<div class="admin-shell">
+  <div class="container">
+    <h2 class="mb-4">Contact Messages</h2>
+    @if (loading()) {
+      <div class="admin-card">Loading messages...</div>
+    } @else {
+      @if (error()) {
+        <div class="alert alert-danger" role="alert">{{ error() }}</div>
+      }
+      @if (!pageData()?.items?.length) {
+        <div class="admin-card">No messages yet.</div>
+      } @else {
+        <div class="admin-card table-wrap">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of pageData()?.items ?? []; track item.id) {
+                <tr>
+                  <td>{{ item.name }}</td>
+                  <td><a [href]="'mailto:' + item.email">{{ item.email }}</a></td>
+                  <td>{{ item.subject }}</td>
+                  <td>{{ item.sentAt | date:'medium' }}</td>
+                  <td>
+                    <button type="button" class="btn btn-sm btn-outline-primary me-2" (click)="toggle(item.id)">
+                      {{ expandedId() === item.id ? 'Hide' : 'View' }}
+                    </button>
+                    @if (confirmingDeleteId() === item.id) {
+                      <span class="me-2">Delete this message?</span>
+                      <button type="button" class="btn btn-sm btn-danger me-1"
+                              [disabled]="deletingId() === item.id"
+                              (click)="delete(item.id)">Yes, delete</button>
+                      <button type="button" class="btn btn-sm btn-light"
+                              [disabled]="deletingId() === item.id"
+                              (click)="keepDelete()">Keep</button>
+                    } @else {
+                      <button type="button" class="btn btn-sm btn-outline-danger"
+                              [disabled]="deletingId() !== null"
+                              (click)="confirmDelete(item.id)">Delete</button>
+                    }
+                  </td>
+                </tr>
+                @if (expandedId() === item.id) {
+                  <tr>
+                    <td colspan="5">
+                      <div><strong>Phone:</strong> {{ item.phone || 'Not provided' }}</div>
+                      <div class="mt-2">{{ item.message }}</div>
+                    </td>
+                  </tr>
+                }
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <button type="button" class="btn btn-light" [disabled]="page() === 1" (click)="previous()">Previous</button>
+          <span>Page {{ page() }}</span>
+          <button type="button" class="btn btn-light"
+                  [disabled]="page() * pageSize >= (pageData()?.totalCount ?? 0)"
+                  (click)="next()">Next</button>
+        </div>
+      }
+    }
+  </div>
+</div>

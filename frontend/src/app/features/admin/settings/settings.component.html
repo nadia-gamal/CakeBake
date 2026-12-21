@@ -1,0 +1,30 @@
+<div class="admin-shell">
+    <div class="container">
+        <div class="admin-card form-shell">
+            <h2>Admin Profile Settings</h2>
+            @if (message()) {<div class="page-message success">{{message()}}</div>}
+            @if (error()) {<div class="page-message error">{{error()}}</div>}
+            @if (profile(); as p) {<form (ngSubmit)="save()">
+                <label>Full Name</label>
+                <input class="form-control" name="fullName" [(ngModel)]="p.fullName" maxlength="100" required>
+                <label>Email</label>
+                <input class="form-control" type="email" name="email" [(ngModel)]="p.email" maxlength="256" required>
+                @if (p.email !== loadedEmail()) {
+                    <div class="alert alert-warning mt-2" role="alert">Changing your email requires your current password.</div>
+                }
+                <div class="text-center mb-3">
+                    <img [src]="previewUrl()" width="120" height="120" class="rounded-circle border" style="object-fit:cover" alt="Admin profile">
+                    <div class="mt-2">
+                        <label>Profile Image</label>
+                        <input class="form-control" type="file" accept="image/*" (change)="select($event)">
+                    </div>
+                </div>
+                <hr>
+                <label>Current Password</label>
+                <app-password-field><input class="form-control" type="password" name="currentPassword" [(ngModel)]="currentPassword" maxlength="128"></app-password-field>
+                <label>New Password</label>
+                <app-password-field><input class="form-control" type="password" name="newPassword" [(ngModel)]="newPassword" maxlength="128"></app-password-field>
+                <label>Confirm Password</label>
+                <app-password-field><input class="form-control" type="password" name="confirmPassword" [(ngModel)]="confirmPassword" maxlength="128"></app-password-field>
+                <button class="primary-btn w-100">Save Profile</button>
+            </form>}</div></div></div>

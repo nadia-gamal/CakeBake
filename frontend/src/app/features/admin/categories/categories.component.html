@@ -1,0 +1,37 @@
+<div class="admin-shell">
+  <div class="container">
+    <h2>Manage Categories</h2>
+    <div class="admin-card">
+      <form class="d-flex gap-2" (ngSubmit)="save()">
+        <input class="form-control" name="name" [ngModel]="name()" (ngModelChange)="name.set($event)" placeholder="Category name" required>
+        <button class="primary-btn">{{ editingId() ? 'Save Changes' : 'Add Category' }}</button>
+        @if (editingId()) {
+          <button type="button" class="btn btn-light" (click)="editingId.set(undefined);name.set('')">Cancel</button>
+        }
+      </form>
+      @if (error()) { <div class="page-message error">{{ error() }}</div> }
+    </div>
+    <div class="admin-card table-wrap">
+      <table class="table">
+        <thead><tr><th>Category</th><th></th></tr></thead>
+        <tbody>
+          @for (c of items(); track c.id) {
+            <tr>
+              <td>{{ c.name }}</td>
+              <td>
+                <button class="btn btn-sm btn-outline-primary me-2" (click)="edit(c)">Edit</button>
+                @if (confirmingDeleteId() === c.id) {
+                  <span class="me-2">Delete this category?</span>
+                  <button class="btn btn-sm btn-danger me-1" [disabled]="deletingId() === c.id" (click)="delete(c.id)">Yes, delete</button>
+                  <button class="btn btn-sm btn-light" [disabled]="deletingId() === c.id" (click)="keepDelete()">Keep</button>
+                } @else {
+                  <button class="btn btn-sm btn-outline-danger" [disabled]="deletingId() !== null" (click)="remove(c.id)">Delete</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
